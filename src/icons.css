@@ -1,0 +1,3 @@
+:root { --icon-inline: 1rem; --icon-action: 1.375rem; --icon-feature: 1.875rem; --icon-hero: 2.75rem; }
+svg.ico { flex-shrink: 0; stroke-linecap: round; stroke-linejoin: round; }
+svg.ico.icon-inline, .opt .check > svg.ico { width: var(--icon-inline); height: var(--icon-inline); vertical-align: -.17em; fill: none; }

@@ -1,0 +1,200 @@
+:root {
+  --motion-press: 120ms;
+  --motion-select: 180ms;
+  --motion-page: 240ms;
+  --motion-sheet: 300ms;
+  --motion-content: 400ms;
+  --motion-icon: 560ms;
+  --motion-success: 1000ms;
+  --motion-brand: 1980ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+  --home-entry-padding: 1.02rem 1.07rem;
+  --home-icon-box: 2.72rem;
+}
+
+/* Keep existing typography, media and form sizing. */
+.entrygrid { gap: .84rem; margin-bottom: 1.38rem; }
+.entrygrid .entry { padding: var(--home-entry-padding); grid-template-columns: var(--home-icon-box) minmax(0,1fr); }
+.entrygrid .entry > .ico { width: var(--home-icon-box); height: var(--home-icon-box); padding: .66rem; }
+.hero { padding-block: clamp(1.98rem,5.85vw,4.76rem) clamp(1.22rem,2.82vw,2.45rem); }
+.discovery .discovery-grid .discovery-option { min-height: 3.55rem; padding-block: .66rem; }
+.discovery .discovery-grid .discovery-option:has(> .ico) { padding-block: .74rem; }
+.rec-alternatives { margin-top: 1.48rem; }
+.rec-alternatives .rec-options-grid article { padding-block: .74rem; }
+.rec-dialog:not(.rec-comparison) { padding-inline: .94rem; }
+.tracking-progress ol { margin-block: .75rem 1.2rem; }
+.reward-summary { padding-block: .75rem; }
+.discovery .actions>.btn, .rec-page .actions>.btn { min-height: 44px; }
+
+@media (max-width:760px) {
+  .entrygrid { --home-entry-padding: .75rem .80rem; gap: .70rem; margin-bottom: .62rem; }
+  .hero { padding-block: 1.68rem 1.17rem; }
+}
+
+.entrygrid .entry { transition: translate var(--motion-select) var(--motion-ease), box-shadow var(--motion-select), border-color var(--motion-select); }
+@media (hover:hover) {
+  .entrygrid .entry:hover { translate: 0 -2px; box-shadow: 0 6px 18px #9b28431b; }
+  .rec-alternatives article:hover { border-color: #dfb7c8; }
+}
+.entrygrid .entry:active { translate: 0 1px; }
+.discovery .discovery-option {
+  transition: background-color var(--motion-select), border-color var(--motion-select), box-shadow var(--motion-select);
+}
+.motion-choice-changed { animation: motion-choice var(--motion-select) var(--motion-ease); }
+.motion-choice-changed .check svg { animation: motion-check var(--motion-icon) var(--motion-ease); }
+#app .progress span { transform-origin: left; }
+
+#app.motion-arrival.page-enter, #app[data-motion-page="10"].page-enter { animation: none; }
+.motion-arrival { --motion-direction: 7px; }
+.motion-arrival[data-motion-direction="back"] { --motion-direction: -7px; }
+.motion-arrival .discovery .intro, .motion-arrival .discovery .group h3 {
+  animation: motion-directional var(--motion-page) var(--motion-ease) both;
+}
+.motion-arrival .discovery :is(.discovery-option,.chip) {
+  animation: motion-directional 180ms var(--motion-ease) both;
+  animation-delay: calc(var(--motion-choice-index, 0) * 14ms);
+}
+.motion-arrival .discovery :is(.discovery-option,.chip):nth-child(2) { --motion-choice-index: 1; }
+.motion-arrival .discovery :is(.discovery-option,.chip):nth-child(3) { --motion-choice-index: 2; }
+.motion-arrival .discovery :is(.discovery-option,.chip):nth-child(4) { --motion-choice-index: 3; }
+.motion-arrival .discovery :is(.discovery-option,.chip):nth-child(5) { --motion-choice-index: 4; }
+.motion-arrival .discovery :is(.discovery-option,.chip):nth-child(n+6) { --motion-choice-index: 5; }
+.motion-arrival .discovery .actions { animation: motion-settle var(--motion-page) var(--motion-ease); }
+
+.motion-home .entrygrid .entry { animation: motion-settle var(--motion-content) var(--motion-ease) both; }
+.motion-home .entrygrid .entry:nth-child(2) { animation-delay: 75ms; }
+.motion-home .entrygrid .entry:first-child > .ico > :is(path,line) {
+  animation: motion-wifi var(--motion-icon) var(--motion-ease) both;
+}
+.motion-home .entrygrid .entry:first-child > .ico > :nth-child(2) { animation-delay: 70ms; }
+.motion-home .entrygrid .entry:first-child > .ico > :nth-child(3) { animation-delay: 140ms; }
+.motion-home .entrygrid .entry:nth-child(2) > .ico { animation: motion-pin var(--motion-icon) var(--motion-ease) 90ms both; }
+.motion-home .entrygrid .entry:nth-child(2)::after {
+  content: ''; pointer-events: none; grid-area: 1/1/4/2; align-self: center;
+  width: var(--home-icon-box); height: var(--home-icon-box); border-radius: .75rem;
+  border: 1px solid #b74d9c; animation: motion-ripple 620ms var(--motion-ease) 200ms both;
+}
+
+.motion-home-art { width: 100%; position: relative; aspect-ratio: 16/11; min-width: 0; border-radius: 18px; }
+.rec-reveal .motion-home-art img { height: 100%; object-fit: cover; }
+.motion-home-symbol { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.motion-skip { position: absolute; min-width: 44px; min-height: 44px; right: 0; bottom: 0; padding: 0 .44rem; border-radius: .65rem; background: white; }
+.motion-skip[hidden] { display: none; }
+.motion-halo { opacity: .75; }
+.motion-signature .motion-home-symbol { animation: motion-symbol-clock var(--motion-brand) linear both; background: linear-gradient(130deg,#f6faff,#faf1fc); }
+.motion-signature .motion-waves .motion-trace { animation: motion-draw-road 470ms var(--motion-ease) both; }
+.motion-signature .motion-waves .motion-trace:nth-child(2) { animation-delay: 65ms; }
+.motion-signature .motion-waves .motion-trace:nth-child(3) { animation-delay: 130ms; }
+.motion-signature .motion-network .motion-trace { animation: motion-draw-road 540ms var(--motion-ease) 470ms both; }
+.motion-signature .motion-node { transform-box: fill-box; transform-origin: center; animation: motion-node-travel 620ms var(--motion-ease) 355ms both; }
+.node-left { --motion-node-x: 39px; --motion-node-y: -25px; }
+.node-right { --motion-node-x: -39px; --motion-node-y: -25px; }
+.motion-signature .motion-house { transform-origin: 50% 96%; animation: motion-assemble 660ms var(--motion-ease) 710ms both; }
+.motion-signature .motion-house .motion-trace { animation: motion-draw-road 575ms var(--motion-ease) 790ms both; }
+.motion-signature .motion-sparks { transform-origin: center; animation: motion-spark 600ms var(--motion-ease) 1220ms both; }
+.motion-signature .rec-reveal .intro { animation: motion-text-polish 440ms var(--motion-ease) 1160ms both; }
+.motion-signature .rec-package-top { background-size: 125% 100%; animation: motion-gradient 780ms var(--motion-ease) 1110ms both; }
+.motion-signature .rec-package .rec-speed,
+.motion-signature .rec-package .rec-amount,
+.motion-signature .rec-package .rec-reason {
+  animation: motion-text-polish var(--motion-content) var(--motion-ease) both;
+}
+.motion-signature .rec-package .rec-speed { animation-delay: 1220ms; }
+.motion-signature .rec-package .rec-amount { animation-delay: 1310ms; }
+.motion-signature .rec-package .rec-reason { animation-delay: 1400ms; }
+
+@media (min-width: 540px) {
+  .motion-home-symbol { visibility: hidden; --motion-settled-opacity: 0; }
+  .motion-signature .motion-home-symbol { visibility: visible; }
+}
+@media (max-width: 539px) {
+  .rec-reveal { grid-template-columns: minmax(0,1fr) 5.1rem; gap: .3rem .6rem; }
+  .rec-reveal > div:first-child { display: contents; }
+  .rec-reveal .intro { grid-column: 1/-1; }
+  .rec-reveal .rec-profile { grid-column: 1; margin-top: .15rem; }
+  .motion-home-art { grid-column: 2; grid-row: 2; align-self: start; min-height: 5.4rem; }
+  .motion-home-symbol { height: auto; aspect-ratio: 16/11; }
+  .motion-skip { bottom: -.13rem; font-size: .86rem; background: #fff; }
+
+}
+
+.motion-location-pulse {
+  position: relative; margin: .6rem auto; width: 3rem; height: 3rem; display: grid; place-items: center;
+  color: var(--red); border-radius: 50%; background: #fbecf4;
+}
+.motion-location-pulse::before {
+  content: ''; position: absolute; inset: 0; border: 1px solid #b55486;
+  border-radius: inherit; animation: motion-ripple 650ms var(--motion-ease) 2 both;
+}
+.page-enter .loc-center-pin > .ico { animation: motion-pin var(--motion-icon) var(--motion-ease); }
+.motion-coverage-ready .result-icon svg { animation: motion-check var(--motion-icon) var(--motion-ease); }
+.motion-coverage-ready .result-icon { animation: motion-success-icon var(--motion-success) var(--motion-ease); }
+.motion-coverage-ready > h2 { animation: motion-settle var(--motion-content) var(--motion-ease); }
+
+.rec-dialog[open] { animation: none; }
+.rec-dialog.motion-sheet-open[open] { animation: motion-sheet var(--motion-sheet) var(--motion-ease); }
+.rec-dialog.motion-sheet-open::backdrop { animation: motion-backdrop var(--motion-page) ease-out; }
+.motion-column-change > :is(.comparison-speed,.comparison-price) { animation: motion-number var(--motion-page) var(--motion-ease); }
+.motion-number-change, .motion-unlocked-summary dd:last-child { animation: motion-number var(--motion-page) var(--motion-ease); font-variant-numeric: tabular-nums; }
+.motion-showcase-in .rec-art img { animation: motion-photo 580ms var(--motion-ease); transform-origin: 50% 45%; }
+.motion-showcase-in .rec-need-copy { animation: motion-settle var(--motion-content) var(--motion-ease) both; animation-delay: 60ms; }
+.motion-service-change .rec-picked .ico { animation: motion-check var(--motion-icon) var(--motion-ease); }
+.motion-service-change .rec-picked { animation: motion-settle var(--motion-select) var(--motion-ease); }
+
+.motion-success .reward-confirmation { position: relative; }
+.motion-success .reward-confirmation .largeicon { animation: motion-success-icon var(--motion-success) var(--motion-ease); }
+.motion-success .reward-confirmation .largeicon > path { animation: motion-check var(--motion-icon) var(--motion-ease); }
+.motion-success .reward-confirmation::after {
+  content: ''; position: absolute; pointer-events: none; width: 104px; height: 68px; top: 0; left: calc(50% - 52px);
+  background: radial-gradient(circle at 12px 22px,#0085c9 0 2px,transparent 3px),
+    radial-gradient(circle at 86px 11px,#cb198a 0 2px,transparent 3px),
+    radial-gradient(circle at 99px 46px,#f01449 0 2px,transparent 3px),
+    radial-gradient(circle at 21px 58px,#6353ba 0 2px,transparent 3px);
+  animation: motion-celebrate var(--motion-success) var(--motion-ease) both;
+}
+.motion-success .reward-confirmation h1 { animation: motion-settle 440ms var(--motion-ease) 100ms both; }
+.motion-success .reward-order-number { animation: motion-settle 430ms var(--motion-ease) 160ms both; }
+.motion-success .reward-success-card { animation: motion-settle 490ms var(--motion-ease) 240ms both; }
+.motion-success .reward-box-lid { animation: motion-pin 500ms var(--motion-ease) 330ms both; }
+.motion-tab :is(.tracking-appointment,.reward-dashboard) { animation: motion-settle var(--motion-page) var(--motion-ease); }
+.motion-step-complete .tracking-step-check { animation: motion-check var(--motion-icon) var(--motion-ease); }
+.motion-step-complete::after { transform-origin: top left; animation: motion-line var(--motion-icon) var(--motion-ease); }
+.motion-step-current .tracking-step-icon { animation: motion-success-icon var(--motion-success) var(--motion-ease); }
+.reward-milestone.is-new .reward-milestone-icon {
+  animation: reward-unlock .54s var(--motion-ease), motion-reward-glow .72s var(--motion-ease);
+}
+.reward-milestone.is-new .reward-earned-check { animation: motion-check var(--motion-icon) var(--motion-ease); }
+
+@keyframes motion-settle { from { opacity:.77; translate:0 5px; } to { opacity:1; translate:0 0; } }
+@keyframes motion-directional { from { opacity:.78; translate:var(--motion-direction) 0; } to { opacity:1; translate:0 0; } }
+@keyframes motion-wifi { from { stroke-dasharray:40; stroke-dashoffset:40; opacity:.35; } to { stroke-dasharray:40; stroke-dashoffset:0; opacity:1; } }
+@keyframes motion-pin { 0% { translate:0 -7px; opacity:.75; } 72% { translate:0 1px; opacity:1; } 100% { translate:0 0; } }
+@keyframes motion-ripple { from { opacity:.45; scale:.9; } to { opacity:0; scale:1.36; } }
+@keyframes motion-choice { from { box-shadow:inset 0 0 0 1px #ce073033; } to { box-shadow:inset 0 0 0 1px transparent; } }
+@keyframes motion-check { from { stroke-dasharray:28; stroke-dashoffset:28; opacity:.65; } to { stroke-dasharray:28; stroke-dashoffset:0; opacity:1; } }
+@keyframes motion-draw-road { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1; stroke-dashoffset:0; } }
+@keyframes motion-node-travel { from { opacity:0; transform:translate(var(--motion-node-x,0),var(--motion-node-y,-8px)) scale(.42); } 25% { opacity:1; } to { opacity:1; transform:none; } }
+@keyframes motion-assemble { from { opacity:0; transform:translateY(10px) scale(.84); } to { opacity:1; transform:none; } }
+@keyframes motion-spark { from { opacity:0; scale:.65; } 50% { opacity:.85; scale:1.08; } to { opacity:1; scale:1; } }
+@keyframes motion-symbol-clock { from { opacity:1; } 86% { opacity:1; } to { opacity:var(--motion-settled-opacity,1); } }
+@keyframes motion-text-polish { from { opacity:.82; translate:0 3px; } to { opacity:1; translate:0 0; } }
+@keyframes motion-gradient { from { background-position:100% 50%; } to { background-position:0 50%; } }
+@keyframes motion-sheet { from { opacity:.72; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@keyframes motion-backdrop { from { opacity:.35; } to { opacity:1; } }
+@keyframes motion-number { from { opacity:.7; translate:0 3px; } to { opacity:1; translate:0 0; } }
+@keyframes motion-photo { from { opacity:.78; scale:.975; } to { opacity:1; scale:1; } }
+@keyframes motion-success-icon { from { scale:.92; box-shadow:0 0 0 0 #b3459c47; } 27% { scale:1.04; } to { scale:1; box-shadow:0 0 0 10px transparent; } }
+@keyframes motion-celebrate { from { opacity:0; scale:.7; } 39% { opacity:1; } to { opacity:0; scale:1.15; } }
+@keyframes motion-line { from { scale:.8; opacity:.65; } to { scale:1; opacity:1; } }
+@keyframes motion-reward-glow { from { box-shadow:0 0 0 9px #d3338c28; } to { box-shadow:0 0 0 13px transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #app .entrygrid .entry, #app .discovery-option, #app .rec-dialog { transition: none; }
+  #app .entrygrid .entry { translate: none; }
+  #app .motion-location-pulse::before, #app .loc-center-pin .ico,
+  #app .rec-dialog[open], #app .rec-dialog::backdrop, #app .reward-milestone.is-new .reward-milestone-icon { animation: none; }
+  #app .motion-skip { display: none; }
+}
+
+.motion-arrival .motion-question-out { animation: motion-question-out 130ms var(--motion-ease) forwards; pointer-events: none; }
+@keyframes motion-question-out { from { opacity: .34; } to { opacity: 0; } }

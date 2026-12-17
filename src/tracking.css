@@ -1,0 +1,136 @@
+.tracking-entry {
+  display: flex;
+  margin: 1rem auto 0;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .5rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #fff;
+  color: #a31c50;
+  text-align: left;
+}
+.tracking-entry:hover { border-color: var(--red); background: #fff5f8; }
+.tracking-entry .ico { flex: 0 0 1.05rem; width: 1.05rem; height: 1.05rem; }
+.tracking-shell { max-width: 53rem; margin: 0 auto; min-width: 0; }
+.tracking-shell h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.42; margin: 0 0 .25rem; }
+.tracking-shell h2 { font-size: clamp(1.3rem, 4vw, 1.65rem); line-height: 1.45; margin: 0 0 .5rem; }
+.tracking-lookup { max-width: 34rem; }
+.tracking-nav { margin-bottom: .85rem; }
+.tracking-surface {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  margin: 1rem 0;
+}
+.tracking-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .25rem;
+  border-radius: .75rem;
+  padding: .22rem;
+  background: #f3f0f2;
+}
+.tracking-tabs button {
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: .55rem;
+  padding: .4rem;
+  background: transparent;
+  color: #5f5460;
+}
+.tracking-tabs button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px #30192c16; color: #a31c50; font-weight: 700; }
+.tracking-error { color: #af1743; font-weight: 500; margin: .5rem 0; }
+.tracking-hint { color: var(--muted); font-size: .94rem; margin-top: .55rem; line-height: 1.55; }
+.tracking-error:empty, .tracking-hint:empty { margin: 0; }
+.tracking-lookup form > .btn { margin-top: .8rem; width: 100%; }
+.tracking-lookup form > .link { display: block; margin: .3rem auto 0; }
+.tracking-lookup .input { font-variant-numeric: tabular-nums; }
+.tracking-lookup .input[aria-invalid="true"] { border-color: #af1743; }
+.tracking-orders { display: grid; gap: .6rem; margin-top: 1rem; }
+.tracking-order {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: .85rem;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  text-align: left;
+  background: #fff;
+}
+.tracking-order:hover { border-color: var(--red); }
+.tracking-order > .ico { color: #a31c50; }
+.tracking-order span span, .tracking-order small { display: block; }
+.tracking-order .tracking-order-status { color: #a31c50; font-weight: 500; margin-top: .2rem; }
+.tracking-appointment {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: .65rem 1rem;
+  margin: 1rem 0 1.45rem;
+  padding: clamp(1.1rem, 5vw, 2rem);
+  border: 1px solid #efdde8;
+  border-radius: 1.25rem;
+  background: linear-gradient(110deg,#fbecf4 8%,#f8f0f8 58%,#eff5fc 100%);
+}
+.tracking-date { display: block; margin-top: .1rem; font-size: clamp(1.6rem, 6vw, 2.9rem); line-height: 1.3; color: #82234d; overflow-wrap: anywhere; }
+.tracking-time { font-size: 1.25rem; font-weight: 500; }
+.tracking-date-icon, .referral-gift {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #ab245c;
+  border-radius: 1rem;
+  width: clamp(2.6rem, 10vw, 4rem);
+  height: clamp(2.6rem, 10vw, 4rem);
+}
+.tracking-date-icon .ico, .referral-gift .ico { width: 58%; height: 58%; }
+.tracking-hero-status { grid-column: 1 / -1; line-height: 1.55; }
+.tracking-hero-status strong { color: #912252; }
+.tracking-hero-status span { display: inline-block; margin-inline-start: .6rem; background: #fff; border-radius: 1rem; padding: .18rem .65rem; font-size: .9rem; }
+.tracking-hero-status p { color: #514651; margin-top: .3rem; }
+.tracking-progress ol { list-style: none; margin: .8rem 0 1.3rem; padding: 0; }
+.tracking-progress li { position: relative; display: grid; grid-template-columns: 2.8rem minmax(0,1fr); align-items: center; gap: .8rem; min-height: 3.9rem; padding: .25rem 0; }
+.tracking-progress li:not(:last-child)::after { content: ""; position: absolute; left: 1.36rem; top: 50%; height: 100%; width: 2px; background: #ddd8dd; }
+.tracking-progress li[data-step-state="done"]::after { background: #9ecab1; }
+.tracking-step-icon {
+  z-index: 1;
+  position: relative;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #67616a;
+  background: #eeecef;
+}
+.tracking-step-icon .ico { width: 1.35rem; height: 1.35rem; }
+.tracking-step-icon .tracking-step-check { position: absolute; bottom: -1px; right: -2px; border-radius: 50%; padding: .1rem; width: 1rem; height: 1rem; background: #20795a; color: #fff; }
+.tracking-progress li[data-step-state="done"] .tracking-step-icon { background: #e6f4ec; color: #1c6d4d; }
+.tracking-progress li[data-step-state="current"] .tracking-step-icon { background: var(--brand); color: #fff; box-shadow: 0 0 0 3px #f5dce9; }
+.tracking-progress li[data-step-state="current"] strong { color: #a32053; }
+.tracking-progress li small { display: block; margin-top: .12rem; }
+.tracking-summary dl { display: grid; margin: 0; }
+.tracking-summary dl div { display: grid; grid-template-columns: minmax(7.1rem, .86fr) minmax(0, 1.5fr); gap: .35rem .7rem; padding: .4rem 0; border-bottom: 1px solid #eeecee; }
+.tracking-summary dl div:last-child { border-bottom: none; }
+.tracking-summary dt { color: var(--muted); }
+.tracking-summary dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.tracking-success .largeicon { border-radius: 50%; padding: .65rem; background: #e6f4ec; color: #1c6d4d; }
+.tracking-actions { max-width: 30rem; margin: 1rem auto 0; }
+.sr-only { position: fixed; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 760px) {
+  .tracking-progress ol { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .tracking-progress li { grid-template-columns: minmax(0,1fr); justify-items: center; align-content: start; gap: .5rem; text-align: center; padding: 0 .4rem; }
+  .tracking-progress li:not(:last-child)::after { top: 1.36rem; left: 50%; height: 2px; width: 100%; }
+  .tracking-summary dl { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .tracking-summary dl div { grid-template-columns: 1fr; gap: .12rem; }
+  .tracking-summary dl div:last-child { border-bottom: 1px solid #eeecee; }
+}

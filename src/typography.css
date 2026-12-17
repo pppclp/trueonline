@@ -1,0 +1,72 @@
+:root {
+  --text-card-support: .9375rem;
+  --text-card-support-mobile: .875rem;
+  --text-support-leading: 1.55;
+}
+
+.hero h1 {
+  font-size: clamp(2.15rem, 5.2vw, 3.7rem);
+  line-height: 1.26;
+  padding-block: .08em .14em;
+  background-image: var(--brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: normal;
+}
+.hero h1 span { display: block; }
+.hero > p { font-size: clamp(.97rem, 2vw, 1.2rem); max-width: 38rem; line-height: 1.55; }
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(1.875rem, 8.25vw, 2.25rem); }
+}
+@media (forced-colors: active) {
+  .hero h1 { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}
+
+/* A phrase can still wrap internally if its container is genuinely too narrow. */
+.thai-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.discovery .intro h2:has(.thai-phrase) {
+  font-size: clamp(1.6875rem, 3.45vw, 2.3125rem);
+  line-height: 1.38;
+  padding-block: .13em .19em;
+}
+.discovery .group h3:has(.thai-phrase), .discovery .sub h3:has(.thai-phrase) { line-height: 1.48; }
+
+.entrygrid .entry p.muted,
+.entry.address-result > p,
+.discovery .discovery-detail,
+.rec-need-copy > p:not(.rec-from):not(:has(> .ico)),
+.rec-inline-option > div:first-child > p,
+.rec-camera-option > p,
+.rec-reason li,
+.tracking-progress li small,
+.reward-success-card > p:not(.tracking-hint),
+.reward-friends .reward-friend-status {
+  font-size: var(--text-card-support);
+  font-weight: 400;
+  line-height: var(--text-support-leading);
+}
+.rec-showcase-heading > p { font-size: 1rem; line-height: var(--text-support-leading); }
+.discovery .intro > p, .rec-reveal .intro > p {
+  font-size: 1rem;
+  line-height: var(--text-support-leading);
+}
+.discovery .discovery-copy { gap: .14rem; }
+
+@media (max-width: 650px) {
+  .entrygrid .entry p.muted,
+  .entry.address-result > p,
+  .discovery .discovery-detail {
+    font-size: var(--text-card-support-mobile);
+  }
+}
+
+@media (max-width: 350px) {
+  .rec-showcase-heading h2 { font-size: 1.75rem; }
+}

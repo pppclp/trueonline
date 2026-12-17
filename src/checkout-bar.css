@@ -1,0 +1,62 @@
+:root {
+  --rec-checkout-height: calc(68px + env(safe-area-inset-bottom, 0px));
+}
+html:has(.rec-summary) { scroll-padding-block-end: calc(var(--rec-checkout-height) + .75rem); }
+body:has(.rec-summary) { padding-block-end: var(--rec-checkout-height); }
+
+.rec-summary {
+  position: fixed;
+  z-index: 12;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  background: #fff;
+  border-block-start: 1px solid var(--line);
+  box-shadow: 0 -4px 18px #30223d12;
+}
+.rec-page:has(.rec-dialog[open]) .rec-summary, .rec-summary[data-keyboard] { visibility: hidden; }
+
+.rec-checkout-inner {
+  width: min(var(--ui-content), calc(100% - var(--ui-gutter) * 2));
+  min-height: 68px;
+  margin-inline: auto;
+  padding-block: .4rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.rec-continue { display: flex; align-items: baseline; flex-wrap: wrap; gap: .05rem .65rem; min-width: 0; }
+.rec-continue strong { color: var(--red); font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.25; white-space: nowrap; }
+.rec-checkout-count { color: var(--muted); }
+.rec-summary .rec-checkout-details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  color: var(--red);
+  white-space: nowrap;
+}
+.rec-checkout-details svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+.rec-summary .rec-checkout-next { flex: none; min-height: 46px; white-space: nowrap; }
+#rec-price h4.rec-price-group { margin-block: .8rem .15rem; color: var(--ink); }
+#rec-price .row { gap: .2rem .7rem; }
+#rec-price .row > :last-child { white-space: nowrap; }
+
+@media (max-width: 767px) {
+  :root { --rec-checkout-height: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .rec-checkout-inner {
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px auto;
+    gap: .25rem;
+  }
+  .rec-continue { display: grid; gap: .03rem; }
+  .rec-continue small { font-size: .81rem; line-height: 1.3; }
+  .rec-continue strong { font-size: clamp(1.06rem, 5vw, 1.28rem); }
+  .rec-checkout-count, .rec-summary .rec-checkout-details span { display: none; }
+  .rec-summary .rec-checkout-details { margin: 0; padding: 0; }
+  .rec-summary .rec-checkout-next { min-height: 48px; padding-inline: .64rem; font-size: .98rem; }
+}
