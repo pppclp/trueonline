@@ -86,3 +86,25 @@
 @media (max-width: 480px) {
   .loc-map:not(.loc-map-expanded) { height: 220px; }
 }
+
+/* Keep coverage headings optically centred and on a shared text baseline. */
+.loc-verdict > h2 {
+  width: 100%;
+  margin: .15em auto .65rem;
+  padding: .13em 0 .19em;
+  text-align: center;
+  font-size: clamp(1.375rem, 5.9vw, 2rem);
+  line-height: 1.43;
+  font-style: normal;
+  letter-spacing: normal;
+  text-wrap: balance;
+  overflow: visible;
+}
+.loc-verdict > h2 .thai-phrase {
+  display: inline;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+@media (max-width: 350px) {
+  .loc-verdict > h2 .thai-phrase { white-space: normal; }
+}
